@@ -1,0 +1,19 @@
+{
+  "name": "finiac",
+  "private": true,
+  "description": "Readable source reconstructed from bundle.server.js / bundle.client.js",
+  "scripts": {
+    "build:server": "esbuild server/src/index.js --bundle --platform=node --format=cjs --external:node-fetch --external:socket.io-client --external:crypto-js --external:form-data --outfile=dist/server.js",
+    "build:client": "esbuild client/src/index.js --bundle --platform=neutral --format=iife --outfile=dist/client.js",
+    "build": "npm run build:server && npm run build:client"
+  },
+  "dependencies": {
+    "crypto-js": "^4.2.0",
+    "form-data": "^4.0.0",
+    "node-fetch": "^2.7.0",
+    "socket.io-client": "^4.7.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0"
+  }
+}
